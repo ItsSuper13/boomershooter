@@ -1,8 +1,53 @@
 [gd_scene format=3 uid="uid://dno72hdvohili"]
 
+[ext_resource type="Script" uid="uid://dv8a7201kqdcl" path="res://script/impact.gd" id="1_xm4q4"]
+[ext_resource type="AudioStream" uid="uid://b3byon6x8daq5" path="res://asset/hit01.sfxr" id="2_y62i2"]
+
 [sub_resource type="SphereMesh" id="SphereMesh_0yc80"]
 radius = 0.1
 height = 0.2
 
-[node name="ImpactMesh" type="MeshInstance3D" unique_id=890583733]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0yc80"]
+spread = 180.0
+initial_velocity_min = 10.0
+initial_velocity_max = 20.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p16sf"]
+disable_receive_shadows = true
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_1omvj"]
+material = SubResource("StandardMaterial3D_p16sf")
+size = Vector2(0.1, 0.1)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_0yc80"]
+random_pitch = 1.0594631
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("2_y62i2")
+
+[node name="Impact" type="Node3D" unique_id=1377146433]
+script = ExtResource("1_xm4q4")
+
+[node name="ImpactMesh" type="MeshInstance3D" parent="." unique_id=890583733]
 mesh = SubResource("SphereMesh_0yc80")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=308626299]
+emitting = false
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_0yc80")
+draw_pass_1 = SubResource("QuadMesh_1omvj")
+
+[node name="hitSound" type="AudioStreamPlayer3D" parent="." unique_id=1072954305]
+stream = SubResource("AudioStreamRandomizer_0yc80")
+autoplay = true
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=540148416]
+light_energy = 5.0
+light_size = 2.0
+omni_range = 15.0

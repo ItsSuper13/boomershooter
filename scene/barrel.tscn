@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bor25h8tahv3g"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0yc80"]
+height = 1.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ckeli"]
+metallic = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0yc80"]
+height = 1.3
+
+[node name="barrel" type="RigidBody3D" unique_id=395316365]
+collision_mask = 3
+mass = 0.001
+gravity_scale = 0.828
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=733975864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("CylinderShape3D_0yc80")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=409444008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+material_override = SubResource("StandardMaterial3D_ckeli")
+mesh = SubResource("CylinderMesh_0yc80")
